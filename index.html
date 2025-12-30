@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <script>
+    // IDは最新のものに書き換えてください
+    const LIFF_ID = "2006958116-MoFvvvyH";
+    const BASE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd5mCDhzb2VymCGGPPqR1XLG24DJkPysvmoeEloJFrh-2Dwlg/viewform?entry.592390342=";
+
+    window.onload = function() {
+      liff.init({ liffId: LIFF_ID })
+        .then(() => {
+          if (!liff.isLoggedIn()) {
+            liff.login();
+          } else {
+            const idToken = liff.getDecodedIDToken();
+            if (idToken && idToken.sub) {
+              // ユーザーIDを付けてリダイレクト
+              window.location.replace(BASE_FORM_URL + idToken.sub);
+            }
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+          // エラー時はIDなしのフォームへ飛ばす（注文を逃さないため）
+          window.location.replace("https://docs.google.com/forms/d/e/1FAIpQLSd5mCDhzb2VymCGGPPqR1XLG24DJkPysvmoeEloJFrh-2Dwlg/viewform");
+        });
+    };
+  </script>
+</body>
+</html>
